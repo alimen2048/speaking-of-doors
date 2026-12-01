@@ -1,0 +1,12 @@
+email.md
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+
+# Lean build output
+.lake/

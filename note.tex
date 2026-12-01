@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Speaking of Doors: Suppression, Awareness, and the Timing of Questions}
+\author{A. Limen\thanks{Independent researcher. Draft; comments welcome.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A player in a comfortable bilateral arrangement may bury a socially efficient discovery, because revealing it gives her partner a credible exit. A contract that protects her if a discovery is ever revealed would undo this, but her partner can sign it only if he is aware that such discoveries exist. We study when she can make him aware of the category without giving away the instance. If awareness is raised before discovery, the protective contract can be agreed whenever the partner's search cost exceeds $pK$, where $p$ is the probability of discovery; if it is raised after discovery, the search cost must exceed $K$, because the announcement itself is evidence. When the partner's search cost lies between the two, efficient outcomes are reachable only by speaking early. This is a version of Hirshleifer's (1971) timing effect: protection must be arranged before the information arrives. Unawareness adds a twist: the protective contract cannot even be offered until the partner is made aware of the category, so if a player learns of the category only by making a discovery, there is no time before the information to arrange anything. If players who found nothing also speak, announcements become less revealing, and in the resulting semi-separating equilibrium the mass of protected disclosures depends on the supply of empty-handed speakers, not on the mass of finders.
+\end{abstract}
+
+\section{The fable}
+A tenant and a landlord share the returns of a house. The tenant finds a door to a larger house. If she shows him the door, he can walk through it alone. If she is comfortable enough, she keeps the door shut. Had she known that doors exist before finding one, she could have asked, ``if I ever show you a door, will you leave me no worse off?'' But she learned that doors exist only by finding this one, and a question asked after the door is found is no longer a question. It is a confession.
+
+\section{Model}
+\paragraph{Players and the status quo.} Two risk-neutral players, $1$ and $2$, share a status quo that pays flows $(u_1,u_2)$, $u_1,u_2>0$, $S_0=u_1+u_2$, for as long as it lasts.
+
+\paragraph{Information.} We separate three things. The \emph{category} is the possibility that frontiers of a certain kind exist. The \emph{instance} is a particular frontier $F$ with joint value $V>S_0$, which exists with probability $p\in(0,1)$. \emph{Discovery} is player 1 learning that $F$ exists. Player 2 is initially unaware of the category: he cannot conceive of $F$, so he cannot sign a contract that refers to it. Player 1 becomes aware of the category in one of two ways, fixed by the environment rather than chosen by her:
+\begin{itemize}
+\item \emph{Early awareness:} she learns of the category first, and only later learns whether $F$ exists.
+\item \emph{Joint arrival:} she learns of the category only by discovering $F$, so the two arrive together. These are doors seen only when stumbled upon.
+\end{itemize}
+Whenever she is aware, player 1 may \emph{announce} the category at no cost: make player 2 aware that frontiers of this kind may exist, without revealing $F$. Once aware, player 2 knows $p$, $V$ and the search technology below, and updates on what the timing of the announcement implies.
+
+\paragraph{Bargaining after revelation.} If $F$ becomes common knowledge, the players bargain over $V$ by alternating offers (Rubinstein 1982), one offer per period, with a common discount factor $\delta$. While they bargain, the status quo continues and pays each player $(1-\delta)u_i$ per period (inside options). After rejecting an offer, a responder may instead opt out and use $F$ alone, obtaining $\alpha V$ (player 1) or $\beta V$ (player 2), with $\alpha,\beta\ge0$, $\beta<1$ and $\alpha+\beta\le 1$; opting out ends the status quo for both. Outside options do not change over time. We write $\operatorname{med}(a,b,c)$ for the median of three numbers. We study the patient-player limit $\delta\to1$: all bargaining payoffs below, and the equilibrium comparisons built on them, are understood in this limiting sense. Strict inequalities in the results therefore also hold for sufficiently patient players; the weak thresholds are statements about the limit. When indifferent, player 1 reveals and player 2 accepts, except in the mixed equilibrium of Section~5, where indifference is what sustains mixing; the thresholds below are weak for this reason, and their strict versions hold with strict inequalities.
+
+\begin{lemma}[inside and outside options]\label{lem:brw}
+As $\delta\to1$, player $1$'s payoff in the stationary subgame perfect equilibrium of the bargaining game after revelation converges to
+\[
+w_1(V)=\operatorname{med}\!\left(\alpha V,\; u_1+\tfrac12 (V-S_0),\; (1-\beta)V\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $x$ be player 1's share when she proposes and $y$ her share when player 2 proposes. A responder accepts an offer iff it is at least the larger of her outside option and the value of rejecting and continuing, and in a stationary equilibrium each proposer offers exactly that, so
+\[
+x=V-\max\{\beta V,\;(1-\delta)u_2+\delta(V-y)\},\qquad
+y=\max\{\alpha V,\;(1-\delta)u_1+\delta x\}.
+\]
+Equivalently $x=\min\{(1-\beta)V,\,(1-\delta)(V-u_2)+\delta y\}$. Hence $y\ge\alpha V$ and $x\le(1-\beta)V$. Moreover $|x-y|\le(1-\delta)V$, so $x-y\to0$ as $\delta\to1$. Indeed, $y\ge(1-\delta)u_1+\delta x$ gives $x-y\le(1-\delta)(x-u_1)\le(1-\delta)V$. For the other direction, if $y=(1-\delta)u_1+\delta x$ then $y-x=(1-\delta)(u_1-x)\le(1-\delta)V$; if instead $y=\alpha V$, then both terms in the minimum defining $x$ are at least $\delta y$ (since $(1-\beta)V\ge\alpha V=y$ and $V>u_2$), so $y-x\le(1-\delta)y\le(1-\delta)V$. Let $z=u_1+\frac12(V-S_0)$; if both maxima are determined by the continuation terms, solving the equations gives $x=(V-u_2+\delta u_1)/(1+\delta)\to z$. Let $\ell$ be a limit point of $x$ (and so of $y$) as $\delta\to1$; then $\alpha V\le\ell\le(1-\beta)V$. If $\ell>\alpha V$, player 1's outside option is slack for $\delta$ near $1$, so $y=(1-\delta)u_1+\delta x$; if $\ell<(1-\beta)V$, player 2's is slack, so $x=(1-\delta)(V-u_2)+\delta y$. If both are slack, $\ell=z$. If only player 1's is slack, $\ell=(1-\beta)V$, and since the cap binds, player 2's continuation term is at least as large as the cap: $(1-\delta)(V-u_2)+\delta y\ge(1-\beta)V$; substituting $y$ and letting $\delta\to1$ gives $z\ge(1-\beta)V$. Symmetrically, if only player 2's is slack, $\ell=\alpha V$ and $z\le\alpha V$. If neither is slack, both outside options bind along the sequence, so $x=(1-\beta)V$ and $y=\alpha V$, and $x-y\to0$ forces $\ell=\alpha V=(1-\beta)V$. In every case $\ell=\operatorname{med}(\alpha V,z,(1-\beta)V)$, so the limit exists and equals the median.
+\end{proof}
+Inside options shift the split as a disagreement point would; outside options only bound it, and matter only when they exceed what the player would otherwise get. This is the outside option principle of Binmore, Rubinstein and Wolinsky (1986); Muthoo (1999) treats inside and outside options together. The same argument applies to any stationary alternating-offers game of this kind (constant flows while bargaining, outside options available only to a responder and constant over time), with total $T$, inside options $(m_1,m_2)$ and outside options $(D_1,D_2)$ satisfying $D_1+D_2\le T$: player 1 obtains $\operatorname{med}(D_1,\,m_1+\frac12(T-m_1-m_2),\,T-D_2)$. In particular, player 2's exit has no effect unless $\beta V$ exceeds his share of the unconstrained split.
+
+\section{Suppression}
+\begin{proposition}\label{prop:supp}
+Player $1$ strictly prefers to keep a discovered $F$ secret, even after any discovery cost is sunk, if and only if $(1-\beta)V<u_1$. Such $V>S_0$ exist if and only if $\beta>u_2/S_0$.
+\end{proposition}
+\begin{proof}
+Since $V>S_0$, $u_1+\frac12(V-S_0)>u_1$. So $w_1<u_1$ requires the upper bound to bind: $(1-\beta)V<u_1$, and then $\alpha V\le(1-\beta)V<u_1$, so $w_1=(1-\beta)V<u_1$. Conversely, if $(1-\beta)V<u_1$ then $w_1\le(1-\beta)V<u_1$. Since $\beta<1$, the interval $S_0<V<u_1/(1-\beta)$ is nonempty iff $(1-\beta)S_0<u_1$, i.e.\ $\beta>u_2/S_0$.
+\end{proof}
+The intuition: revealing $F$ gives player 2 an exit worth more than his status quo ($\beta V>u_2$ in the region), so his hold on the relationship is gone. A comfortable player 1 (high $u_1/S_0$) buries what a squeezed one would reveal.
+
+\section{Announcements}
+Once aware of the category, player 2 can search at cost $c_2\ge0$; if $F$ exists, he finds it with probability $q\in(0,1]$, which makes it public and leads to Lemma~\ref{lem:brw}. After an announcement, the players can agree on a \emph{protective contract}: if player 1 reveals $F$, she receives $s$ and player 2 receives $V-s$. It is enforceable because revelation is public. It protects player 1 only against the consequences of her own disclosure: if player 2 finds $F$ himself, the contract does not apply and the players bargain as in Lemma~\ref{lem:brw}. An unaware player 2 cannot sign it, since he cannot conceive of the event it refers to. This is the only role unawareness plays in our model, and it is essential: with full awareness the contract could be signed at the start.
+
+Fix $V$ in the suppression region and define
+\[
+K \;=\; u_1+(1-q)u_2-(1-q\beta)V \;=\; q(\beta V-u_2)-(V-S_0):
+\]
+player 2's expected gain from finding $F$ alone, minus the social gain from using it. If $K\le 0$, protection is always affordable; the interesting case is $K>0$.
+
+\begin{proposition}[Joint arrival: late announcement]\label{prop:late}
+Under joint arrival, any announcement follows discovery, so player 2 infers that $F$ exists. Let the protective contract be negotiated by the protocol of Lemma~\ref{lem:brw}, with player 2's outside option being to refuse and search. Player 1 obtains $s\ge u_1$, and so announces and reveals, if and only if $c_2\ge K$.
+\end{proposition}
+\begin{proof}
+In the suppression region $w_1=(1-\beta)V$, so player 2's value from finding $F$ is $\beta V$. The outside options are
+\[
+D_1=\begin{cases}(1-q)u_1+qw_1&\text{if player 2 searches},\\ u_1&\text{otherwise,}\end{cases}\qquad
+D_2=u_2+\max\{0,\,q(\beta V-u_2)-c_2\},
+\]
+and $D_1+D_2\le V$: when player 2 does not search, $D_1+D_2=S_0<V$; when he searches, $c_2<q(\beta V-u_2)$ and $D_1+D_2=(1-q)S_0+qV-c_2\le V$. The inside options are $(u_1,u_2)$. By the general form of Lemma~\ref{lem:brw}, player 1 obtains $\operatorname{med}(D_1,\,u_1+\frac12(V-S_0),\,V-D_2)=\min\{u_1+\frac12(V-S_0),\,V-D_2\}$, since $D_1\le u_1$ is below the unconstrained split. This is at least $u_1$ iff $V-D_2\ge u_1$. If player 2 would search, this reads $V-u_2-q(\beta V-u_2)+c_2\ge u_1$, i.e.\ $c_2\ge K$. If he would not, $V-D_2=V-u_2>u_1$; and not searching means $c_2\ge q(\beta V-u_2)$, which implies $c_2\ge K$ because $V>S_0$.
+\end{proof}
+
+\begin{proposition}[Early awareness: early announcement]\label{prop:early}
+Under early awareness, suppose player 1 announces before she knows whether $F$ exists, so player 2 believes $F$ exists with probability $p$, and the protective contract is negotiated at that point by the protocol of Lemma~\ref{lem:brw}, over expected payoffs. Player 1's expected payoff from the contingent protective contract, before she learns whether $F$ exists, is at least $u_1$ if and only if $c_2\ge pK$. Hence, for $pK\le c_2<K$, announcing early is optimal (weakly at $c_2=pK$), and waiting until after discovery leads to suppression.
+\end{proposition}
+\begin{proof}
+The expected total is $T=pV+(1-p)S_0$ and the inside options are $(u_1,u_2)$. Player 2's outside option is $D_2=u_2+\max\{0,pq(\beta V-u_2)-c_2\}$, and player 1's is at most $u_1$; as before $D_1+D_2\le T$. Player 1 obtains $\min\{u_1+\frac p2(V-S_0),\,T-D_2\}$. If player 2 would search, $T-D_2\ge u_1$ reads $p(V-S_0)\ge pq(\beta V-u_2)-c_2$, i.e.\ $c_2\ge pK$. If he would not, $T-D_2=T-u_2>u_1$, and not searching means $c_2\ge pq(\beta V-u_2)\ge pK$. For the last claim: announcing is costless, and for $c_2\ge pK$ it secures at least $u_1$; staying silent until discovery gives $u_1$ if $F$ is absent and, by Proposition~\ref{prop:late}, suppression if $F$ is found and $c_2<K$.
+\end{proof}
+
+\begin{corollary}
+For $pK\le c_2<K$, $F$ is used under early awareness and buried under joint arrival. The difference is not in what player 1 knows about $F$, but in what her announcement tells player 2: a question asked after the answer is found reveals the answer.
+\end{corollary}
+The comparison of $pK$ with $K$ is a version of the timing effect in adverse selection and in Hirshleifer (1971): risk that can be shared before information arrives cannot be shared after. What unawareness adds is that the act which makes the contract possible, making the partner aware of the category, is itself the signal. A fully aware partner could be offered protection at any time; an unaware one only after he has been told, and under joint arrival telling him is evidence. Unawareness thus turns ``insure early'' into ``you cannot insure early unless you learn of the category early.''
+
+\section{Who else speaks}
+Under joint arrival, the announcement is evidence only if no one else makes it. Now let player 2 face a population of potential announcers. A mass $h>0$ are finders (type $H$), who became aware by discovering $F$. A mass $l>0$ are empty-handed (type $L$): they became aware of the category through some independent channel, such as hearsay or general knowledge, and have no frontier. Player 2 cannot tell the types apart.
+
+Type $H$ announces with probability $\tau$. Type $L$ is indifferent, since announcing costs nothing and gains nothing; ``$L$ never announces'' is also an equilibrium, in which Proposition~\ref{prop:late} applies unchanged. We select the equilibrium in which $L$ announces, which is the unique one if $L$ has an arbitrarily small reason to ask. Player 2's posterior on $F$ after an announcement is $\mu=h\tau/(h\tau+l)$.
+
+After an announcement, player 1 knows her type and player 2 does not, so Lemma~\ref{lem:brw}, which assumes complete information, no longer applies. To keep offers from carrying information, we fix the contract: an announcement comes with a standard protective clause with floor $\bar s\in(u_1,V-u_2)$, which player 2 accepts or refuses. If he accepts, type $H$ reveals and receives $\bar s$, and type $L$ has nothing to reveal. If he refuses, he may search; in the interior equilibrium below, searching after a refusal is strictly better for him than staying with the status quo. Acceptance is optimal for player 2 iff
+\[
+\mu\,(V-\bar s)+(1-\mu)\,u_2 \;\ge\; u_2+\max\{0,\;\mu q(\beta V-u_2)-c_2\},
+\]
+and at equality he may mix. Let $K(\bar s)=K+\bar s-u_1$, and let $\Lambda=qw_1+(1-q)u_1<u_1$ be type $H$'s payoff if her clause is refused and player 2 searches.
+
+\begin{proposition}[Pooling]\label{prop:pool}
+Let $K>0$ and $\bar s>u_1$. Acceptance is optimal for player 2 iff $c_2\ge \mu K(\bar s)$. If $c_2\ge hK(\bar s)/(h+l)$, there is an equilibrium in which every finder announces and player 2 accepts (by the tie-breaking convention at equality), so every discovery is disclosed under protection. If $0<c_2<hK(\bar s)/(h+l)$, the mass of empty-handed speakers is insufficient to sustain full pooling, and within this fixed-clause game, given that $L$ announces, the unique equilibrium has type $H$ announcing with probability
+\[
+\tau^*=\frac{l\,c_2}{h\,(K(\bar s)-c_2)}\in(0,1),
+\]
+posterior $\mu^*=c_2/K(\bar s)$, and player 2 accepting with probability $a^*=(u_1-\Lambda)/(\bar s-\Lambda)\in(0,1)$. The mass of \emph{protected disclosures} is
+\[
+a^*h\tau^* = a^*\,\frac{l\,c_2}{K(\bar s)-c_2},
+\]
+and the mass of discoveries made public, including those found by player 2's search after a refusal, is $\bigl(a^*+(1-a^*)q\bigr)h\tau^*$. Both are independent of $h$.
+\end{proposition}
+\begin{proof}
+Setting $s=\bar s$ in the acceptance condition and arguing as in the proof of Proposition~\ref{prop:early}, with $p$ replaced by $\mu$ and $u_1$ by $\bar s$, gives $c_2\ge\mu K(\bar s)$. Silence gives type $H$ $u_1$; an accepted clause gives $\bar s>u_1$; a refused clause, followed by search, gives $\Lambda<u_1$. If $c_2\ge hK(\bar s)/(h+l)$, player 2 is willing to accept even when all finders announce, and accepts by the tie-breaking convention, so they do. Otherwise, $\tau=1$ gives $\mu=h/(h+l)$, at which player 2 strictly prefers to refuse, so finders strictly prefer silence; and $\tau=0$ gives $\mu=0$, at which player 2 accepts, so announcing is strictly profitable. Hence $\tau\in(0,1)$, which requires type $H$ to be indifferent, $a\bar s+(1-a)\Lambda=u_1$, so $a=a^*\in(0,1)$; and player 2 mixes only if indifferent, $c_2=\mu K(\bar s)$, which gives $\mu^*$ and $\tau^*$, in $(0,1)$ exactly when $0<c_2<hK(\bar s)/(h+l)$. At $\mu^*$, refusing leads player 2 to search, since $\mu^* q(\beta V-u_2)-c_2=\mu^*(V-\bar s-u_2)>0$, so the clause is refused with probability $1-a^*$, and player 2's search then finds $F$ with probability $q$.
+\end{proof}
+
+\begin{remark}
+At the natural clause $\bar s=u_1$ (``leave me no worse off'') the formulas still apply, with $a^*=1$, but the equilibrium is no longer unique. An accepted clause then gives a finder exactly her silence payoff, so she is indifferent at every $\tau$ for which player 2 accepts, that is, at every $\tau\le\tau^*$. There is a continuum of equilibria, and $\tau^*$ is the one with the most announcements; the mass of protected disclosures is at most $lc_2/(K-c_2)$, still independent of $h$. A floor slightly above $u_1$ selects it.
+\end{remark}
+
+The population result is an equilibrium characterization for this fixed-clause institution, not a claim that the same comparative static holds under unrestricted bargaining. Extra finders are absorbed by announcing less often, which keeps announcements credible. This is a statement about the composition of announcements in equilibrium, not about how many discoveries exist: as $h$ rises, each finder announces less often, so that the posterior stays at the level that leaves player 2 indifferent. This is the familiar logic of mixed strategies in signalling, but here it has a sharp implication: the mass of protected disclosures depends on the supply of empty-handed speakers, who act as cover, not on the mass of finders. What determines how much is unlocked is how many people talk about doors without having found one.
+
+\paragraph{Open questions.} Can player 1 make a partial, verifiable announcement that raises awareness while revealing less than full existence, and does it unravel? In repeated relationships, does a norm of speaking about frontiers early, regardless of type, survive? And who pays to keep the question asked, that is, what determines the supply of empty-handed speakers?
+
+\paragraph{Related work.} The early/late comparison is related to the Hirshleifer (1971) timing effect, as discussed after the corollary. Suppression is a cousin of Arrow's (1962) information paradox: disclosing an idea hands away its value. Our mechanism differs: Arrow's problem is selling information without revealing it, ours is that revealing it changes the partner's outside option. Anton and Yao (1994) show that an inventor can appropriate substantial rents despite the risk of expropriation; here disclosure hurts, because it empowers the partner rather than creating a competing buyer. Unawareness follows Heifetz, Meier and Schipper (2006). The closest work is Ozbay (2007). A fully aware announcer chooses which contingencies to announce to an unaware decision maker, who forms beliefs about them that make the announcement justifiable from her point of view. There the announcer does not observe nature's realization, and Ozbay notes (his Section 4) that recasting announcements as cheap talk, with a prior that puts zero probability on the unannounced contingencies, cannot make them informative. Our early-awareness case is of that kind. Under joint arrival, by contrast, the announcer knows the realization, so the timing of the announcement is evidence in the ordinary Bayesian sense, and that evidence sets the terms on which protection can be agreed. Filiz-Ozbay (2012) studies insurance contracts with an insuree unaware of some contingencies. In von Thadden and Zhao (2012), a principal chooses whether to make an agent aware of her own action space; awareness is costly because it adds an incentive constraint, and with a mix of aware and unaware agents, keeping agents unaware is optimal only when unaware agents are numerous. Here awareness is costly for a different reason: it is evidence. Our pooling result shares their dependence on the population mix, with empty-handed speakers in place of unaware agents. We do not claim that strategic creation of awareness is new; what we add is that its timing carries information, and that empty-handed speakers dilute it.
+
+\paragraph{Example.} $u_1=6$, $u_2=2$, $\beta=0.5$, $V=10$ (inside the suppression region $8<V<12$), $q=0.9$, $p=0.2$ gives $K=0.70$ and $pK=0.14$: for any search cost $c_2\in[0.14,0.70)$, the discovery is used only if awareness came first. The algebra was also checked numerically on random parameter draws.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{ay} Anton, J. J., and Yao, D. A. (1994). Expropriation and inventions: appropriable rents in the absence of property rights. \emph{American Economic Review} 84(1), 190--209.
+\bibitem{arrow} Arrow, K. J. (1962). Economic welfare and the allocation of resources for invention. In \emph{The Rate and Direction of Inventive Activity: Economic and Social Factors}, 609--626. Princeton University Press.
+\bibitem{brw} Binmore, K., Rubinstein, A., and Wolinsky, A. (1986). The Nash bargaining solution in economic modelling. \emph{RAND Journal of Economics} 17(2), 176--188.
+\bibitem{fo} Filiz-Ozbay, E. (2012). Incorporating unawareness into contract theory. \emph{Games and Economic Behavior} 76(1), 181--194.
+\bibitem{hms} Heifetz, A., Meier, M., and Schipper, B. C. (2006). Interactive unawareness. \emph{Journal of Economic Theory} 130(1), 78--94.
+\bibitem{hir} Hirshleifer, J. (1971). The private and social value of information and the reward to inventive activity. \emph{American Economic Review} 61(4), 561--574.
+\bibitem{m99} Muthoo, A. (1999). \emph{Bargaining Theory with Applications}. Cambridge University Press.
+\bibitem{oz} Ozbay, E. Y. (2007). Unawareness and strategic announcements in games with uncertainty. In \emph{Proceedings of the 11th Conference on Theoretical Aspects of Rationality and Knowledge (TARK~XI)}, 231--238.
+\bibitem{r82} Rubinstein, A. (1982). Perfect equilibrium in a bargaining model. \emph{Econometrica} 50(1), 97--109.
+\bibitem{tz} von Thadden, E.-L., and Zhao, X. (2012). Incentives for unaware agents. \emph{Review of Economic Studies} 79(3), 1151--1174.
+\end{thebibliography}
+}
+\end{document}
