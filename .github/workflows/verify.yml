@@ -1,0 +1,83 @@
+name: Verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC: online bibliography check
+  workflow_dispatch:
+    inputs:
+      online:
+        description: "Also run the online bibliography check"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Citations, typography, spelling, numerical checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Offline checks
+        run: python3 scripts/verify_repo.py
+      - name: Self-test (each check must be able to fail)
+        run: python3 scripts/verify_repo.py --self-test
+      - name: Numerical checks of the closed forms
+        run: |
+          python3 scripts/awareness.py
+          python3 scripts/pooling.py
+          python3 scripts/round6.py
+          python3 scripts/lemma.py
+
+  latex:
+    name: The note compiles and matches the committed PDF's page count
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra poppler-utils
+      - name: Build
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error note.tex
+          pdflatex -interaction=nonstopmode -halt-on-error note.tex
+          if grep -E "undefined|Rerun to get" note.log; then exit 1; fi
+      - name: Page count matches the committed PDF
+        run: |
+          built=$(pdfinfo note.pdf | awk '/^Pages:/{print $2}')
+          committed=$(pdfinfo Limen_Speaking_of_Doors.pdf | awk '/^Pages:/{print $2}')
+          echo "built: $built pages, committed: $committed pages"
+          test "$built" = "$committed"
+
+  lean:
+    name: Lean formalization compiles (no sorry)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: No sorry, admit or axiom
+        run: |
+          if grep -nE "\b(sorry|admit|axiom|native_decide)\b" SpeakingOfDoors.lean; then exit 1; fi
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+
+  online:
+    name: Bibliography against Crossref
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.online)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Online checks
+        run: python3 scripts/verify_repo.py --online
