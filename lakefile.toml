@@ -1,4 +1,4 @@
-name = "speaking-of-doors"
+name = "speaking_of_doors"
 defaultTargets = ["SpeakingOfDoors"]
 
 [[require]]

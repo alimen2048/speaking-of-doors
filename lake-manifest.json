@@ -111,6 +111,6 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "speaking-of-doors",
+ "name": "speaking_of_doors",
  "lakeDir": ".lake"
 }
