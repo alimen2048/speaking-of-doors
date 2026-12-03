@@ -51,6 +51,7 @@ ONLINE_UNINDEXED = {
     ("Arrow", "1962"): "NBER conference volume chapter, no reliable Crossref title match",
     ("Muthoo", "1999"): "book",
     ("Ozbay", "2007"): "TARK proceedings, not indexed by Crossref",
+    ("Francetich", "2025"): "arXiv preprint (DataCite DOI), not indexed by Crossref",
 }
 
 _ISE_STEMS = [
